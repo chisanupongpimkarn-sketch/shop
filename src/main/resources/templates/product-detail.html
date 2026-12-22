@@ -1,0 +1,6 @@
+<h1 th:text="${product.name}">ชื่อสินค้า</h1>
+<p>รหัสสินค้า: <span th:text="${product.id}">1</span></p>
+<p>ราคา: <span th:text="${product.price}">0</span> บาท</p>
+<p>คงเหลือ: <span th:text="${product.stock}">0</span> ชิ้น</p>
+<p>มูลค่าคงคลัง: <span th:text="${product.totalValue}">0</span> บาท</p>
+<a href="/products">กลับไปหน้ารายการ</a>

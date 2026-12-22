@@ -1,0 +1,16 @@
+<h1 th:text="${title}">พนักงานทั้งหมด</h1>
+<table border="1">
+    <tr>
+        <th>รหัส</th>
+        <th>ชื่อพนักงาน</th>
+        <th>เงินเดือน</th>
+    </tr>
+
+    <tr th:each="e : ${employees}">
+        <td th:text="${e.id}">1</td>
+        <td th:text="${e.name}">ชื่อ</td>
+        <td th:text="${e.salary}">0</td>
+    </tr>
+</table>
+
+<a href="/">กลับหน้าแรก</a>

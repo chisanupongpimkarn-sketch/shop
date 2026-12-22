@@ -1,0 +1,12 @@
+<h1 th:text="${title}">รายการสินค้า</h1>
+<table border="1">
+    <tr><th>รหัส</th><th>ชื่อสินค้า</th><th>ราคา</th><th>คงเหลือ</th></tr>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.id}">1</td>
+        <td><a th:href="@{/products/{id}(id=${p.id})}"
+               th:text="${p.name}">ชื่อ</a></td>
+        <td th:text="${p.price}">0</td>
+        <td th:text="${p.stock}">0</td>
+    </tr>
+</table>
+<a href="/">กลับหน้าแรก</a>
