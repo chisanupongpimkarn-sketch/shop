@@ -23,6 +23,7 @@ public class HomeController {
         model.addAttribute("productCount", productService.findAll().size());
         model.addAttribute("employeeCount", employeeService.findAll().size());
         model.addAttribute("employees", employeeService.findAll());
+        model.addAttribute("products", productService.findAll());
         return "home"; // → templates/home.html
     }
 }

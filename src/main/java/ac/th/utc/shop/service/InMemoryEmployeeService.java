@@ -2,6 +2,7 @@ package ac.th.utc.shop.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import ac.th.utc.shop.model.Employee;
 import org.springframework.stereotype.Service;
@@ -21,9 +22,15 @@ public class InMemoryEmployeeService implements EmployeeService {
         return employees;
     }
     @Override
+    public Optional<Employee> findById(Long id) {
+        return employees.stream()
+                .filter(e -> e.getId().equals(id))
+                .findFirst();
+    }
+    @Override
     public Optional<Employee> findByEmId(Long id) {
         return employees.stream()
-                .filter(p -> p.getId().equals(id))
+                .filter(e -> Objects.equals(e.getId(), id))
                 .findFirst();
     }
     @Override

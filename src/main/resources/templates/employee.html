@@ -1,16 +1,35 @@
-<h1 th:text="${title}">พนักงานทั้งหมด</h1>
-<table border="1">
-    <tr>
-        <th>รหัส</th>
-        <th>ชื่อพนักงาน</th>
-        <th>เงินเดือน</th>
-    </tr>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('พนักงาน')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <h1 class="mb-3" th:text="${title}">รายชื่อพนักงาน</h1>
 
-    <tr th:each="e : ${employees}">
-        <td th:text="${e.id}">1</td>
-        <td th:text="${e.name}">ชื่อ</td>
-        <td th:text="${e.salary}">0</td>
-    </tr>
-</table>
+    <div class="alert alert-warning" th:if="${#lists.isEmpty(employees)}">
+        ไม่พบข้อมูลพนักงาน
+    </div>
 
-<a href="/">กลับหน้าแรก</a>
+    <table class="table table-hover bg-white" th:unless="${#lists.isEmpty(employees)}">
+        <thead class="table-dark">
+        <tr>
+            <th>ลำดับ</th>
+            <th>ชื่อพนักงาน</th>
+            <th class="text-end">เงินเดือน (บาท)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e, stat : ${employees}">
+            <td th:text="${stat.count}">1</td>
+            <td>
+                <a th:href="@{/employees/{id}(id=${e.id})}" th:text="${e.name}">ชื่อ</a>
+            </td>
+            <td class="price" th:text="${#numbers.formatDecimal(e.salary, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="text-muted">ทั้งหมด <span th:text="${#lists.size(employees)}">0</span> คน</p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
