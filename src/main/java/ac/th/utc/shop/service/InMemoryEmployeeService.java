@@ -11,7 +11,7 @@ public class InMemoryEmployeeService implements EmployeeService {
     private final List<Employee> employees = new ArrayList<>();
     private long nextId = 1;
     public InMemoryEmployeeService() {
-        save(new Employee(null, "นัฏฐวัฒน์", 100000));
+        save(new Employee(null, "ชิษณุพงศ์", 100000));
         save(new Employee(null, "ทนงทวย", 20000));
         save(new Employee(null, "อำนาจ", 1000));
         save(new Employee(null, "สมยศ", 550));
