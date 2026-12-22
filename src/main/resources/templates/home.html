@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>หน้าแรก</title>
-</head>
+<head th:replace="~{fragments/layout :: head('หน้าแรก')}"></head>
 <body>
-<h1 th:text="${shopName}">ชื่อร้าน</h1>
-<p>มีสินค้าทั้งหมด <span th:text="${productCount}">0</span> รายการ</p>
-<a href="/products">ดูสินค้าทั้งหมด</a><br>
-<a href="/employees">ดูพนักงานทั้งหมด</a>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="hero p-5 mb-4">
+        <h1 class="display-5" th:text="${shopName}">ชื่อร้าน</h1>
+        <p class="lead">
+            มีสินค้าทั้งหมด <span th:text="${productCount}">0</span> รายการ
+        </p>
+        <a class="btn btn-warning btn-lg" th:href="@{/products}">ดูสินค้าทั้งหมด</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
